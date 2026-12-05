@@ -284,6 +284,33 @@ ok(broken.join("") === "−÷" && ans("pf3", "g") === "− と ÷", "pf3〔g〕:
   same("pf3", "d", out.join(" "));
 }
 
+// pf4 マージソート（問題文のプログラムをそのまま動かす）
+function mergeSortRun(arr, strict = false) {
+  const key = x => typeof x === "object" ? x.v : x;
+  const data = [null, ...arr], work = [], n = arr.length; let cnt = 0, merges = 0, before = null;
+  const merge = (f, m, l) => {
+    merges++; if (f === 1 && l === n) before = data.slice(1);
+    let i = f, j = m + 1, k = f;
+    while (i <= m && j <= l) { cnt++; if (strict ? key(data[i]) < key(data[j]) : key(data[i]) <= key(data[j])) work[k++] = data[i++]; else work[k++] = data[j++]; }
+    while (i <= m) work[k++] = data[i++];
+    while (j <= l) work[k++] = data[j++];
+    for (k = f; k <= l; k++) data[k] = work[k];
+  };
+  const ms = (f, l) => { if (f < l) { const m = Math.floor((f + l) / 2); ms(f, m); ms(m + 1, l); merge(f, m, l); } };
+  ms(1, n);
+  return { data: data.slice(1), cnt, merges, before };
+}
+{
+  const r = mergeSortRun([5, 2, 7, 1, 6, 3]);
+  ok(r.data.join() === "1,2,3,5,6,7", "pf4: 整列できていない");
+  same("pf4", "c", r.merges); same("pf4", "e", r.cnt);
+  same("pf4", "d", `{${r.before.join(", ")}}`);
+  same("pf4", "h", mergeSortRun([1, 2, 3, 4, 5, 6, 7, 8]).cnt);
+  const items = [{ v: 2, t: "A" }, { v: 1, t: "x" }, { v: 2, t: "B" }], tags = d => d.map(p => p.v + p.t).join(" ");
+  ok(tags(mergeSortRun(items).data) === "1x 2A 2B" && tags(mergeSortRun(items, true).data) === "1x 2B 2A", "pf4〔f〕: ≦ は安定、＜ は安定でない、にならない");
+  ok(ans("pf4", "a") === "mid ＋ 1" && ans("pf4", "b") === "j ≦ last" && ans("pf4", "g") === "O(n log n)", "pf4〔a〕〔b〕〔g〕が違う");
+}
+
 // nf1・nf2
 same("nf1", "e", 2 ** (32 - 26) - 2);
 { const interval = 5, timeout = 2, fails = 3; same("nf2", "b", interval * fails + timeout); }
