@@ -1,0 +1,133 @@
+/* 応用情報 科目B スマホ演習 ― デザイン
+   テーマ：「エディターとターミナル」
+   色：エディターの背景（bg）、ターミナルの黒（term）、シンタックスの色（キーワード＝紫、文字列＝緑、数値＝橙、関数＝青、コメント＝灰）
+   書体：本文は端末の日本語ゴシック、コード・数字・ラベルは JetBrains Mono（同梱・OFL） */
+@font-face{font-family:"JetBrains Mono";font-weight:500;font-display:swap;src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"JetBrains Mono";font-weight:700;font-display:swap;src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2")}
+:root{
+  --bg:#f5f6f8;--card:#fff;--ink:#1c2230;--sub:#5f6878;--line:#e1e4ea;
+  --term:#0f141c;--term2:#161c26;--termink:#d6deeb;
+  --kw:#8a3ffc;--str:#16834a;--num:#c26a00;--fn:#2462e0;--cmt:#7d8594;
+  --acc:#2462e0;--accbg:#e8effd;--ok:#16834a;--okbg:#e5f4eb;--ng:#cf2f45;--ngbg:#fce8eb;--mid:#b26b00;--midbg:#fdf2df;--code:#eef1f5;
+  --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --shadow:0 1px 2px rgba(15,20,28,.05),0 10px 24px -18px rgba(15,20,28,.5);
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0d1117;--card:#151b24;--ink:#e2e8f0;--sub:#8b96a8;--line:#252e3b;
+  --term:#070a0f;--term2:#0f141c;
+  --kw:#c792ea;--str:#7fd88f;--num:#f7a95c;--fn:#82aaff;--cmt:#6b7689;
+  --acc:#82aaff;--accbg:#1a2640;--ok:#7fd88f;--okbg:#132a1c;--ng:#ff7b8a;--ngbg:#3a1820;--mid:#f7a95c;--midbg:#3a2a12;--code:#1c2330;
+  --shadow:0 0 0 1px rgba(255,255,255,.02),0 10px 24px -16px rgba(0,0,0,.9);}}
+
+body{background-color:var(--bg);background-image:linear-gradient(90deg,color-mix(in srgb,var(--fn) 6%,transparent) 1px,transparent 1px);background-size:28px 100%;background-attachment:fixed}
+button,a{-webkit-tap-highlight-color:transparent}
+
+/* ---- 見出し：ターミナルの窓 ---- */
+#v-practice>h1{position:relative;margin:4px 0 6px;padding:40px 16px 16px;border-radius:14px;background:var(--term);color:#fff;font-size:21px;line-height:1.4;letter-spacing:.02em;overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06),var(--shadow);
+  background-image:radial-gradient(circle at 18px 15px,#ff5f57 5px,transparent 5.5px),radial-gradient(circle at 36px 15px,#febc2e 5px,transparent 5.5px),radial-gradient(circle at 54px 15px,#28c840 5px,transparent 5.5px),
+    linear-gradient(var(--term2),var(--term2));background-size:auto,auto,auto,100% 30px;background-repeat:no-repeat}
+#v-practice>h1::before{content:"haru@ap-b:~$ ./practice --part=B";display:block;margin-bottom:8px;font:500 12px/1.4 var(--mono);color:#7fd88f;letter-spacing:0}
+#v-practice>h1::after{content:"";display:inline-block;width:.55em;height:1.05em;margin-left:6px;vertical-align:-3px;background:#82aaff;animation:caret 1.1s steps(1) infinite}
+@keyframes caret{50%{opacity:0}}
+.cd:empty{display:none}
+.cd{font-family:var(--mono);font-size:12.5px;color:var(--cmt);margin:6px 2px 10px}
+.cd::before{content:"// "}
+.cd b{font-family:var(--mono);color:var(--num)}
+
+/* ---- README（科目Bの解き方） ---- */
+details.card{border-radius:12px;background:var(--card);box-shadow:var(--shadow);padding:0;overflow:hidden}
+details.card>summary{list-style:none;padding:11px 14px;font-family:var(--mono);font-size:13px;font-weight:700;color:var(--ink);background:var(--code)}
+details.card>summary::-webkit-details-marker{display:none}
+details.card>summary::before{content:"▸ ";color:var(--kw)}
+details.card[open]>summary::before{content:"▾ "}
+details.card>summary::after{content:"  README.md";font-weight:500;color:var(--cmt)}
+details.card ul{padding:8px 14px 12px 32px;margin:0;font-size:14.5px}
+details.card li::marker{color:var(--fn)}
+
+/* ---- ボタン：実行ボタン ---- */
+.btn{border-radius:10px;font-family:inherit;letter-spacing:.02em;background:var(--acc);color:#fff;box-shadow:0 1px 0 rgba(255,255,255,.2) inset,0 8px 16px -10px color-mix(in srgb,var(--acc) 90%,transparent)}
+.actions .btn:not(.ghost)::before{content:"▶ ";font-size:.8em}
+.btn.ghost{background:var(--card);color:var(--acc);border:1px solid var(--line);box-shadow:none}
+.actions .btn.ghost::before{content:"↻ ";font-family:var(--mono)}
+@media (prefers-color-scheme:dark){.btn:not(.ghost){color:#0b1220}}
+.actions .btn{padding:13px 8px}
+
+/* ---- 絞り込み：コマンドのオプション ---- */
+.chip{font-family:var(--mono);font-size:12px;border-radius:6px;padding:6px 10px;background:var(--card);border-color:var(--line);color:var(--sub)}
+.chip::before{content:"--";color:var(--cmt)}
+.chip.on{background:var(--term);color:#e2e8f0;border-color:var(--term)}
+.chip.on::before{color:var(--str)}
+@media (prefers-color-scheme:dark){.chip.on{background:var(--accbg);color:var(--acc);border-color:var(--acc)}}
+
+/* ---- 問題の一覧：エクスプローラーの行番号つき ---- */
+.plist{counter-reset:ln;gap:6px}
+.pitem{position:relative;counter-increment:ln;padding:11px 12px 11px 46px;border-radius:10px;border-color:var(--line);box-shadow:var(--shadow);transition:transform .08s}
+.pitem:active{transform:translateX(2px)}
+.pitem::before{content:counter(ln,decimal-leading-zero);position:absolute;left:0;top:0;bottom:0;width:36px;display:flex;align-items:center;justify-content:center;
+  font:500 11.5px/1 var(--mono);color:var(--cmt);background:var(--code);border-radius:10px 0 0 10px;border-right:1px solid var(--line)}
+.pitem .t b{font-size:15px;margin-top:3px}
+.tag{font-family:var(--mono);font-size:10.5px;border-radius:4px;padding:1px 6px;background:var(--accbg);color:var(--fn)}
+.tag.must{background:var(--ngbg);color:var(--ng)}
+.tag.full{background:var(--midbg);color:var(--num)}
+.pitem .sub{font-family:var(--mono);font-size:11px;color:var(--cmt)}
+.score{font-family:var(--mono);font-size:12px}
+.card.sub{border-radius:12px;box-shadow:var(--shadow)}
+
+/* ---- 下のナビ：ステータスバー ---- */
+.nav{background:var(--term);border-top:none;box-shadow:0 -8px 20px -14px rgba(0,0,0,.6)}
+.nav button{font-family:inherit;color:#8b96a8;letter-spacing:.06em;position:relative}
+.nav button::before{content:"";position:absolute;left:24%;right:24%;top:0;height:3px;border-radius:0 0 3px 3px;background:transparent}
+.nav button.on{color:#fff}
+.nav button.on::before{background:linear-gradient(90deg,var(--kw),var(--fn))}
+@media (min-width:1000px){.nav button.on{border-bottom-color:transparent}}
+
+/* ---- 問題画面：エディターのタブ ---- */
+.top{background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.ttl{font-family:inherit}
+.timer{font-family:var(--mono);color:var(--num);background:var(--code);border-radius:6px;padding:2px 8px}
+.tabs{gap:4px;margin-top:8px}
+.tab{border-bottom:none;border-radius:8px 8px 0 0;padding:8px 0 9px;color:var(--sub);background:transparent;font-size:13.5px}
+.tab::after{font-family:var(--mono);font-size:10.5px;font-weight:500;color:var(--cmt);margin-left:2px}
+.tab[data-t=q]::after{content:".md"}.tab[data-t=s]::after{content:".txt"}.tab[data-t=e]::after{content:".log"}
+.tab.on{color:var(--ink);background:var(--card);box-shadow:inset 0 2px 0 var(--acc),0 0 0 1px var(--line)}
+.back{font-family:var(--mono);font-size:13px;color:var(--acc)}
+
+/* コードは暗いエディターで */
+pre{background:var(--term);color:var(--termink);border-radius:10px;padding:12px 14px;font-family:var(--mono);font-size:12.5px;line-height:1.7;
+  box-shadow:inset 3px 0 0 var(--kw);border:1px solid rgba(255,255,255,.04)}
+code{font-family:var(--mono);background:var(--code);color:var(--kw);border-radius:4px}
+pre code{background:none;color:inherit}
+th{background:var(--code);font-family:inherit}
+.box{border-radius:10px;border-color:var(--line);box-shadow:var(--shadow)}
+.grp{border-radius:10px;border-style:dashed;font-family:inherit}
+.grp .gh{font-family:var(--mono);color:var(--cmt)}
+.grp .gh::before{content:"// "}
+.tip{border-radius:10px;box-shadow:inset 3px 0 0 var(--fn)}
+h4{font-family:inherit;color:var(--fn)}
+h4::before{content:"## ";font-family:var(--mono);color:var(--cmt);font-weight:500}
+
+/* ---- 解答用紙 ---- */
+.row{border-radius:10px;box-shadow:var(--shadow)}
+.row .no{border-radius:6px;font-family:var(--mono);font-size:12px;background:var(--term);color:#e2e8f0}
+.row.ok .no{background:var(--ok);color:#fff}.row.ng .no{background:var(--ng);color:#fff}.row.md .no{background:var(--mid);color:#fff}
+.opt{font-family:inherit;border-radius:8px;background:var(--card);box-shadow:0 2px 0 var(--line);border-color:var(--line)}
+.opt:active{transform:translateY(2px);box-shadow:none}
+.opt.sel{background:var(--acc);border-color:var(--acc);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 60%,#000)}
+@media (prefers-color-scheme:dark){.opt.sel{color:#0b1220}}
+input.num,textarea{border-radius:8px;background:var(--card);caret-color:var(--acc)}
+input.num{font-family:var(--mono)}
+input.num:focus,textarea:focus{outline:none;border-color:var(--acc);box-shadow:0 0 0 3px var(--accbg)}
+.cnt{font-family:var(--mono);font-size:11px}
+.kw{font-family:var(--mono);font-size:11px;border-radius:4px}
+.self button{border-radius:8px;font-family:var(--mono)}
+.fb .ma{border-radius:8px;border-left:3px solid var(--str)}
+.result .big{font-family:var(--mono);font-weight:700;letter-spacing:-.03em}
+
+/* ---- 過去問・要点・記録 ---- */
+.pchip{font-family:var(--mono);border-radius:6px}
+.fcard{border-radius:10px;box-shadow:var(--shadow);border-left:3px solid var(--kw)}
+.fq::before{content:"Q. ";font-family:var(--mono);color:var(--kw)}
+.kbtn{font-family:var(--mono);border-radius:6px}
+
+@media (prefers-reduced-motion:reduce){#v-practice>h1::after{animation:none}*{transition:none!important}}
