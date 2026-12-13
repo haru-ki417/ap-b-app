@@ -1,7 +1,7 @@
 // オフラインで使うためのサービスワーカー
 // まず保存してある版を表示し、つながっていれば裏で最新版を取りに行く（次に開いたときに新しい版になる）
 // 問題を更新したら CACHE の番号を上げる（v1 → v2）
-const CACHE = "apb-v7";
+const CACHE = "apb-v8";
 const FILES = [
   "./css/theme.css", "./css/wide.css", "./js/keys.js", "./fonts/jetbrains-mono-latin-500-normal.woff2", "./fonts/jetbrains-mono-latin-700-normal.woff2",
   "./", "./index.html", "./manifest.webmanifest",
