@@ -1,0 +1,24 @@
+/* スマホ・タブレット・パソコンのどれでも使えるようにする（theme.css の後に読む）
+   ・〜719px：スマホ ・720〜999px：タブレット（一覧を2列に） ・1000px〜：パソコン（style.css の2画面の並び）
+   ・マウスのある端末：触れると色が変わる。問題画面は ← → で「問題・解答用紙・解説」、Esc で一覧に戻る（js/keys.js） */
+button,a,summary,select,.pitem{cursor:pointer}
+button:disabled{cursor:default}
+@media (hover:hover) and (pointer:fine){
+  .pitem:hover{border-color:var(--acc);transform:translateX(2px)}
+  .btn:hover:not(:disabled){filter:brightness(1.07)}
+  .chip:hover:not(.on),.opt:hover:not(.sel),.pchip:hover,.kbtn:hover{border-color:var(--acc)}
+  .nav button:hover:not(.on){color:#cfd8e6}
+  .tab:hover:not(.on){color:var(--ink)}
+  .fcard:hover{border-color:var(--acc)}
+  #view .tabs::after{content:"← → で切り替え／Esc で一覧";align-self:center;margin-left:8px;font:500 11px/1 var(--mono);color:var(--cmt);white-space:nowrap}
+}
+@media (min-width:720px) and (max-width:999px){
+  .wrap{max-width:900px}
+  .plist{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .chips{flex-wrap:wrap;overflow:visible}
+  #v-cards .fcard{display:inline-block;vertical-align:top;width:calc(50% - 8px);margin:6px 4px}
+}
+@media (min-width:1000px){
+  #v-practice>h1{margin-top:12px}
+  #pane-q pre{font-size:13px}
+}
